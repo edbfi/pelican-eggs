@@ -70,18 +70,14 @@ repos:
       # Panel export structure and embedded install-script syntax (only tracked files: git add a new egg first).
       - id: check-eggs
         name: Egg exports
-        entry: python .github/scripts/check-eggs.py
-        language: python
-        language_version: "3.14"
-        additional_dependencies: [PyYAML==6.0.3]
+        entry: uv run --no-project --python 3.15 --managed-python --with PyYAML==6.0.5 python .github/scripts/check-eggs.py
+        language: system
         pass_filenames: false
         always_run: true
       # Pelican/Pterodactyl behavioural parity of each egg.
       - id: check-pair
         name: Egg export parity
-        entry: python .github/scripts/check-pair.py
-        language: python
-        language_version: "3.14"
-        additional_dependencies: [PyYAML==6.0.3]
+        entry: uv run --no-project --python 3.15 --managed-python --with PyYAML==6.0.5 python .github/scripts/check-pair.py
+        language: system
         pass_filenames: false
         always_run: true
