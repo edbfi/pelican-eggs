@@ -7,4 +7,4 @@ cd "$(dirname "$0")/.."
 helper=games-steamcmd/humanitz/ini-merge.sh
 bash -n "$helper"
 shellcheck "$helper"
-uv run --no-project --python 3.15 --managed-python python -B -m unittest discover -s tests -v
+uv run --isolated --managed-python --no-project --python 3.15 python -B -m unittest discover -s tests -v
