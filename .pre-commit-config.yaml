@@ -70,14 +70,22 @@ repos:
       # Panel export structure and embedded install-script syntax (only tracked files: git add a new egg first).
       - id: check-eggs
         name: Egg exports
-        entry: uv run --isolated --managed-python --no-project --python 3.15 --with PyYAML==6.0.5 python .github/scripts/check-eggs.py
+        entry: uv run --isolated --no-project --python 3.15 --with PyYAML==6.0.5 python .github/scripts/check-eggs.py
+        # uv rejects --managed-python with a preference, and active environments can override it.
+        env: &managed-python
+          UV_MANAGED_PYTHON: "0"
+          UV_NO_MANAGED_PYTHON: "0"
+          UV_PYTHON_PREFERENCE: only-managed
+          VIRTUAL_ENV: ""
+          CONDA_PREFIX: ""
         language: system
         pass_filenames: false
         always_run: true
       # Pelican/Pterodactyl behavioural parity of each egg.
       - id: check-pair
         name: Egg export parity
-        entry: uv run --isolated --managed-python --no-project --python 3.15 --with PyYAML==6.0.5 python .github/scripts/check-pair.py
+        entry: uv run --isolated --no-project --python 3.15 --with PyYAML==6.0.5 python .github/scripts/check-pair.py
+        env: *managed-python
         language: system
         pass_filenames: false
         always_run: true
