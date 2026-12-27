@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# The egg hooks require uv on PATH. CI runs prek run --all-files --hook-stage manual.
+# Hooks require prek >=0.5.0 and uv on PATH. CI runs prek run --all-files --hook-stage manual.
 # Keep this filename because Dependabot's pre-commit updater can't read prek.toml.
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit, manual]
@@ -49,7 +49,7 @@ repos:
       - id: zizmor
 
   - repo: https://github.com/edbfi/edbfi-ci
-    rev: d07ccc13141d4aee4fa28546f4328f4e48d5363b  # frozen: v0.1.0
+    rev: 92cafe1bbed1ae6dccb70188c33a0dfa5d776b1c  # frozen: v0.2.0
     hooks:
       - id: privileged-jobs
 
@@ -70,14 +70,14 @@ repos:
       # Panel export structure and embedded install-script syntax (only tracked files: git add a new egg first).
       - id: check-eggs
         name: Egg exports
-        entry: uv run --no-project --python 3.15 --managed-python --with PyYAML==6.0.5 python .github/scripts/check-eggs.py
+        entry: uv run --isolated --managed-python --no-project --python 3.15 --with PyYAML==6.0.5 python .github/scripts/check-eggs.py
         language: system
         pass_filenames: false
         always_run: true
       # Pelican/Pterodactyl behavioural parity of each egg.
       - id: check-pair
         name: Egg export parity
-        entry: uv run --no-project --python 3.15 --managed-python --with PyYAML==6.0.5 python .github/scripts/check-pair.py
+        entry: uv run --isolated --managed-python --no-project --python 3.15 --with PyYAML==6.0.5 python .github/scripts/check-pair.py
         language: system
         pass_filenames: false
         always_run: true
