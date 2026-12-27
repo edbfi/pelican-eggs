@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Check ini-merge.sh and the Enshrouded permission conversion.
-# Run from the repo root: bash scripts/smoke.sh
+# With uv and ShellCheck on PATH, run bash scripts/smoke.sh from the repo root.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

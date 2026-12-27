@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copy as .github/workflows/ci.yml; adapt commands, directories and runners to the repo.
-# Give each repo its own weekly minute. Every added PR job belongs in ci-ok. No paths: filter:
-# a skipped workflow leaves the required checks pending.
+# Keep ci-ok unconditional and unfiltered. Add checks as steps here.
+# For multiple jobs or a matrix, restore the always() ci-ok job that checks
+# the results of all required jobs in needs.
 name: CI
 on:
   pull_request:
@@ -22,6 +22,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: { version: latest-known, require-checksums: true, enable-cache: false }
+      # Update .python-version, both egg hooks and scripts/smoke.sh together.
       - id: python
         run: uv python install 3.15
       - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
